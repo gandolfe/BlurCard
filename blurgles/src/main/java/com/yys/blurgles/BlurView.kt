@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.util.AttributeSet
+import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
@@ -39,6 +40,9 @@ class BlurView @JvmOverloads constructor(
     }
     
     fun refresh(){
+        isBlured = false
+        blurBitmap = null
+        blurCanvas = null
         startBlured()
     }
 
@@ -50,6 +54,7 @@ class BlurView @JvmOverloads constructor(
             canvas.scale(SCALE_SAMPLE.toFloat(), SCALE_SAMPLE.toFloat())
             canvas.drawBitmap(blurBitmap!!,0f, 0f, null)
             canvas.restore()
+            Log.i("BlurView", "onDraw")
         } else {
             startBlured()
         }
@@ -75,6 +80,7 @@ class BlurView @JvmOverloads constructor(
                 bluredView?.draw(blurCanvas!!)
                 blurBitmap = processor.blur(blurBitmap!!)
                 isBlured = true
+                Log.i("BlurView", "end blur")
             }
             invalidate()
         }
